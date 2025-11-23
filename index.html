@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loan EMI Calculator</title>
+  <link rel="stylesheet" type="text/css" href="./style.css">
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div>
+        <h1>Loan EMI Calculator</h1>
+        <p>Calculate EMI, total payment &amp; view amortization schedule</p>
+      </div>
+      <div class="muted">Made for SY BSc-IT project – Simple &amp; accurate</div>
+    </header>
+
+    <section class="left">
+      <div class="card" aria-labelledby="inputs">
+        <h2 id="inputs">Loan Inputs</h2>
+        <div style="display:grid;gap:10px">
+          <div>
+            <label for="principal">Loan Amount (₹)</label>
+            <input id="principal" type="number" min="0" step="0.01" placeholder="e.g. 500000" value="500000">
+          </div>
+          <div class="row">
+            <div style="flex:1">
+              <label for="rate">Annual Interest Rate (%)</label>
+              <input id="rate" type="number" min="0" step="0.01" placeholder="e.g. 7.5" value="7.5">
+            </div>
+            <div style="width:140px">
+              <label for="tenure">Tenure</label>
+              <div style="display:flex;gap:8px">
+                <input id="tenure" type="number" min="1" step="1" value="20">
+                <select id="tenure-type" aria-label="Tenure unit">
+                  <option value="years">Years</option>
+                  <option value="months">Months</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="calcBtn" class="btn">Calculate EMI</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="tile">
+          <h3>Monthly EMI</h3>
+          <p id="emi">₹ 0.00</p>
+        </div>
+        <div class="tile">
+          <h3>Total Interest Payable</h3>
+          <p id="totalInterest">₹ 0.00</p>
+        </div>
+        <div class="tile">
+          <h3>Total Payment (Principal + Interest)</h3>
+          <p id="totalPayment">₹ 0.00</p>
+        </div>
+      </div>
+
+      <!-- Bank Comparison Section -->
+      <div class="card bank-compare">
+        <h2>Compare Popular Bank Loan Rates</h2>
+        <div style="display: flex; gap: 1em; margin-bottom: 1em;">
+          <label for="bankSelect">Bank:</label>
+          <select id="bankSelect">
+            <option value="SBI">SBI (8.7%)</option>
+            <option value="HDFC">HDFC (8.6%)</option>
+            <option value="ICICI">ICICI (8.75%)</option>
+            <option value="AXIS">AXIS (8.9%)</option>
+            <option value="Custom">Custom</option>
+          </select>
+          <input id="customRate" type="number" placeholder="Custom Rate" step="0.01" style="display: none; width: 100px;" />
+        </div>
+        <table id="bankTable" class="pretty-table">
+          <thead>
+            <tr>
+              <th>Bank</th>
+              <th>Rate (%)</th>
+              <th>EMI</th>
+              <th>Total Interest</th>
+              <th>Total Payment</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- Prepayment Section -->
+      <div class="card prepay-section">
+        <h2>Prepayment Simulation</h2>
+        <label for="prepayAmount">Annual Prepayment (₹):</label>
+        <input id="prepayAmount" type="number" placeholder="e.g. 100000" min="0" step="1000" />
+        <button id="prepayBtn" class="btn" type="button">Simulate</button>
+        <div id="prepayResult"></div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="card">
+        <h2>Amortization Schedule</h2>
+        <table id="amortTable" class="pretty-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="4" class="muted">No calculation yet – click Calculate EMI</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
